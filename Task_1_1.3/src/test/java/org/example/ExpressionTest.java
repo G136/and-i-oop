@@ -7,20 +7,26 @@ import org.junit.jupiter.api.Test;
 class ExpressionTest {
 
     @Test
-    void parse() {
+    void parseSimple() {
         assertEquals(
-            new Add(new Number(3), new Mul(new Number(2), new Variable("x"))),
-            Expression.parse("(3 + (2 * x))")
+            new Add(new Number(1), new Number(2)),
+            Expression.parse("(1 + 2)")
         );
+    }
 
+    @Test
+    void parseNested() {
         assertEquals(
-            new Div(new Variable(":"), new Sub(new Number(6), new Number(7))),
-            Expression.parse("(: / (6 - 7))")
+            new Add(new Number(6), new Mul(new Number(7), new Variable("x"))),
+            Expression.parse("(6 + (7 * x))")
         );
+    }
 
+    @Test
+    void parseVariable() {
         assertEquals(
-            new Number(110),
-            Expression.parse("(  110")
+            new Div(new Variable(":"), new Number(0)),
+            Expression.parse("(: / 0)")
         );
     }
 }
